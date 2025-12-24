@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Generated Page</title>
+    <style>
+        /* Ultra-minimal, sleek design inspired by xAI/Palantir */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #000000;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Subtle grid pattern background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 60px 40px;
+            max-width: 600px;
+        }
+
+        .loader h1 {
+            font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+            font-weight: 200;
+            margin-bottom: 0;
+            color: #000000;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            .loader h1 {
+                font-size: clamp(1.4rem, 5vw, 2rem);
+            }
+        }
+
+        .loader h1 .accent {
+            color: #000000;
+            font-weight: 300;
+            opacity: 0.6;
+        }
+
+
+        .loader p {
+            font-size: 0.95rem;
+            color: rgba(0, 0, 0, 0.5);
+            margin-top: 0;
+            margin-bottom: 0;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+            line-height: 1.6;
+        }
+
+        #status-text {
+            margin-top: 40px;
+        }
+
+        .loader p:last-child {
+            font-size: 0.85rem;
+            color: rgba(0, 0, 0, 0.3);
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        .loader.hidden {
+            display: none;
+        }
+
+        /* Minimal, sophisticated button */
+        .start-btn {
+            background: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 0;
+            font-size: 0.95rem;
+            font-weight: 400;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.3s ease;
+        }
+
+        .start-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: translateY(-1px);
+        }
+
+        .start-btn:hover::after {
+            left: 100%;
+        }
+
+        .start-btn:active {
+            transform: translateY(0);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .start-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Minimal dots */
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 32px;
+        }
+
+        .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.4);
+            animation: dotPulse 1.2s ease-in-out infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Subtle fade-in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loader>* {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .loader h1 {
+            animation-delay: 0.1s;
+        }
+
+        .loader p {
+            animation-delay: 0.2s;
+        }
+
+        .start-btn {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader" id="loader">
+        <h1>Knowledge at your fingertips<span class="accent">.</span></h1>
+        <p id="status-text">Dynamic content generation</p>
+        <p id="sub-text">Each page is uniquely created</p>
+        <div class="dots" id="dots" style="display: none;">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <button class="start-btn" id="start-btn" onclick="startGeneration()">
+            Generate
+        </button>
+    </div>
+
+    <script>
+        // Ollama configuration
+        const OLLAMA_URL = 'http://localhost:11434';
+
+        // Get model configuration
+        async function getModelConfig() {
+            let modelName = localStorage.getItem('ollama_model');
+            let useOllama = localStorage.getItem('use_ollama') !== 'false'; // Default to true
+
+            console.log('Getting model config...', { modelName, useOllama });
+
+            // Try to detect available models if not set
+            if (!modelName || useOllama) {
+                try {
+                    console.log('Attempting to connect to Ollama...');
+                    const models = await listOllamaModels();
+                    if (models && models.length > 0) {
+                        // Check if stored model exists, otherwise use first available
+                        const modelExists = modelName && models.find(m => m.name === modelName);
+                        if (!modelExists) {
+                            // Use the first available model
+                            modelName = models[0].name;
+                            localStorage.setItem('ollama_model', modelName);
+                            console.log(`Selected Ollama model: ${modelName}`);
+                        } else {
+                            console.log(`Using stored Ollama model: ${modelName}`);
+                        }
+                        return { useOllama: true, modelName: modelName };
+                    } else {
+                        throw new Error('No models found in Ollama');
+                    }
+                } catch (error) {
+                    console.error('Ollama connection failed:', error);
+                    // If we explicitly want Ollama, throw the error
+                    if (useOllama) {
+                        throw error;
+                    }
+                    // Otherwise, fall through to OpenAI
+                }
+            }
+
+            // Fallback to OpenAI if Ollama not available or explicitly disabled
+            if (!useOllama) {
+                let apiKey = localStorage.getItem('openai_api_key');
+                if (!apiKey || apiKey.length < 20) {
+                    apiKey = prompt('Enter your OpenAI API key:\n(Or press Cancel to use Ollama)');
+                    if (apiKey && apiKey.trim()) {
+                        localStorage.setItem('openai_api_key', apiKey);
+                        localStorage.setItem('use_ollama', 'false');
+                        return { useOllama: false, apiKey: apiKey };
+                    }
+                } else {
+                    return { useOllama: false, apiKey: apiKey };
+                }
+            }
+
+            // If we get here and still want Ollama but no model, use default
+            if (useOllama) {
+                const defaultModel = modelName || 'gemma3:4b';
+                console.log(`Using default Ollama model: ${defaultModel}`);
+                return { useOllama: true, modelName: defaultModel };
+            }
+
+            return null;
+        }
+
+        // List available Ollama models
+        async function listOllamaModels() {
+            try {
+                const response = await fetch(`${OLLAMA_URL}/api/tags`);
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Ollama API returned ${response.status}: ${errorText}`);
+                }
+                const data = await response.json();
+                const models = data.models || [];
+                console.log('Available Ollama models:', models.map(m => m.name));
+                return models;
+            } catch (error) {
+                console.error('Error listing Ollama models:', error);
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    throw new Error(`Cannot connect to Ollama at ${OLLAMA_URL}. Make sure Ollama is running (ollama serve).`);
+                }
+                throw error;
+            }
+        }
+
+        // Call Ollama API
+        async function callOllama(messages, modelName) {
+            console.log(`Calling Ollama with model: ${modelName}`);
+            try {
+                const response = await fetch(`${OLLAMA_URL}/api/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: modelName,
+                        messages: messages,
+                        stream: false,
+                        options: {
+                            temperature: 0.9,
+                            num_predict: 4000
+                        }
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    let errorMsg = `Ollama API error (${response.status})`;
+                    try {
+                        const errorData = JSON.parse(errorText);
+                        errorMsg = errorData.error || errorText;
+                    } catch {
+                        errorMsg = errorText || errorMsg;
+                    }
+                    throw new Error(`${errorMsg}. Model: ${modelName}`);
+                }
+
+                const data = await response.json();
+                if (!data.message || !data.message.content) {
+                    throw new Error('Invalid response from Ollama API');
+                }
+                return data.message.content;
+            } catch (error) {
+                if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                    throw new Error(`Cannot connect to Ollama at ${OLLAMA_URL}. Make sure Ollama is running.`);
+                }
+                throw error;
+            }
+        }
+
+        // Call OpenAI API
+        async function callOpenAI(messages, apiKey) {
+            const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model: 'gpt-4',
+                    messages: messages,
+                    temperature: 0.9,
+                    max_tokens: 4000
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`API error: ${response.status}`);
+            }
+
+            const data = await response.json();
+            return data.choices[0].message.content;
+        }
+
+        // Unified AI call function
+        async function callAI(messages, config) {
+            if (config.useOllama) {
+                return await callOllama(messages, config.modelName);
+            } else {
+                return await callOpenAI(messages, config.apiKey);
+            }
+        }
+
+        // Step 1: Generate a topic using AI
+        async function generateTopic(config) {
+            const topicPrompt = `Generate a single, fascinating, and educational topic for an informational webpage. 
+The topic should be:
+- Scientifically interesting or culturally significant
+- Suitable for a general audience
+- Rich enough to write a comprehensive article about
+- Something that would excite and engage readers
+
+Respond with ONLY the topic title (3-8 words), nothing else. Examples: "The Science of Bioluminescence in Deep Sea Creatures", "How Quantum Entanglement Challenges Our Understanding of Reality", "The Remarkable Intelligence of Octopuses and Cephalopods"`;
+
+            const topic = await callAI([
+                { role: 'user', content: topicPrompt }
+            ], config);
+
+            return topic.trim().replace(/^["']|["']$/g, ''); // Remove quotes if present
+        }
+
+        // Step 2: Generate complete HTML, CSS, and content using AI
+        async function generateCompletePage(topic, config) {
+            const pagePrompt = `You are creating a complete, creative, and visually interesting informational webpage. Generate EVERYTHING needed for a single-page website.
+
+TOPIC: "${topic}"
+
+Generate a complete HTML page with:
+1. CREATIVE CSS styling (embedded in <style> tag) - Be creative and exciting with CSS ONLY:
+   - Light backgrounds - white (#ffffff), off-white (#f5f5f5, #fafafa), or light grays (#f0f0f0)
+   - Dark text - black (#000000) or dark gray (#1a1a1a, #333333) for readability
+   - EXCITING gradients - use colorful, vibrant gradients extensively:
+     * linear-gradient for backgrounds, text gradients, borders
+     * radial-gradient for circular effects, spotlight effects
+     * conic-gradient for colorful, dynamic backgrounds
+     * Multiple gradients layered for depth and interest
+   - Creative use of typography - vary font sizes dramatically, weights, letter-spacing, line-heights
+   - Experiment with text alignment - center, left, right, justify for visual interest
+   - Use creative layouts - asymmetric designs, overlapping elements, varied column widths
+   - CSS patterns - create stripes, dots, grids, waves using CSS only
+   - Creative use of borders - varying thicknesses, dashed/dotted patterns, geometric shapes
+   - EXCITING animations - use @keyframes extensively:
+     * Fade-ins, slide-ins, text reveals, rotations, scales
+     * Staggered animations for different elements
+     * Continuous animations for visual interest
+     * Hover effects with transforms and transitions
+   - Creative spacing patterns - vary margins and padding to create rhythm and visual flow
+   - CSS shapes and illustrations - use ::before and ::after to create:
+     * Geometric shapes, decorative elements, visual accents
+     * CSS-only illustrations or diagrams related to the topic
+     * Creative dividers and separators
+   - Visual effects with CSS:
+     * box-shadow for depth and dimension
+     * transform for dynamic layouts (rotate, scale, skew, translate)
+     * clip-path for creative shapes
+     * backdrop-filter for glass effects
+     * mask for creative text effects
+   - Modern, tech-forward aesthetic that feels unique and engaging
+   - Use colors creatively - vibrant gradients, color accents, tasteful but exciting color schemes
+   - Since no external resources are available, CSS creativity is KEY to making the page exciting
+2. COMPLEX HTML STRUCTURE - Use extensive divs, containers, and layout elements:
+   - Multiple nested div containers for different sections
+   - Use divs for layout, spacing, and visual organization
+   - Create visual hierarchy with div wrappers and containers
+   - Use semantic HTML5 elements (header, main, section, article, aside, footer) wrapped in divs
+   - Create interesting layouts - side-by-side sections, staggered content, asymmetric grids
+   - Use divs to create card-like sections, sidebars, columns, and complex layouts
+   - Structure content with multiple levels of div nesting for sophisticated layouts
+   - Create visual interest through varied container widths and positioning
+3. PROPER SPACING - Extensive use of INTERNAL PADDING:
+   - CRITICAL: Use padding extensively for INTERNAL spacing within all elements
+   - Apply generous internal padding to containers (40px, 60px, 80px, 100px+)
+   - Use padding-top, padding-bottom, padding-left, padding-right for internal spacing
+   - Padding should be used inside divs, sections, cards, and content containers
+   - Create internal breathing room with padding within elements
+   - Vary internal padding to create visual rhythm - some elements tight, others spacious
+   - Use margin sparingly, primarily for spacing between major sections
+   - Focus on padding for all internal element spacing
+4. COMPREHENSIVE, DETAILED ARTICLE - Provide extensive information and text about the topic:
+   - Creative title treatment - large, varied weights, interesting positioning
+   - Detailed, engaging introduction (3-5 paragraphs) that thoroughly introduces the topic
+   - 6-10 well-structured sections with detailed content:
+     * Each section should be substantial (multiple paragraphs, 200-400+ words per section)
+     * Provide in-depth explanations, detailed facts, comprehensive information
+     * Include specific examples, case studies, or detailed descriptions
+     * Use subsections (h3) within major sections for organization
+   - Rich, informative content throughout:
+     * Detailed explanations of concepts, processes, or phenomena
+     * Extensive facts, statistics, and detailed information
+     * Comprehensive coverage of the topic from multiple angles
+     * Detailed historical context, current state, and future implications
+   - Proper HTML formatting (use h2 for major sections, h3 for subsections, p for paragraphs, ul/li for lists, etc.)
+   - Use creative text formatting - blockquotes for important points, code snippets if relevant, extensive lists
+   - Detailed conclusion that summarizes key points comprehensively
+   - CRITICAL: The page should contain substantial text content - aim for 2000-3000+ words total
+   - Quality and quantity of content is paramount - provide thorough, detailed information
+
+CREATIVE DESIGN REQUIREMENTS - MAKE IT INTERESTING AND NOT DULL:
+- Background: Light backgrounds - white (#ffffff), off-white (#f5f5f5, #fafafa), or light grays (#f0f0f0) with creative subtle patterns
+- Text: Dark text - black (#000000) or dark gray (#1a1a1a, #333333) for readability, use opacity variations creatively
+- Typography: System fonts, CREATIVELY vary weights (200-500), dramatic size variations (0.75rem to 4rem+), creative line-heights (1.2-2.5)
+- Spacing: EXTENSIVE and VARIED use of margin and padding - create dramatic contrasts (some sections 20px, others 200px+)
+- Colors: Use gradients and colors creatively - colorful gradients for backgrounds, text gradients, vibrant but tasteful color schemes
+- Gradients: Use CSS gradients extensively - linear-gradient, radial-gradient for backgrounds, text, borders, and accents
+- CREATIVE LAYOUTS REQUIRED:
+  * Asymmetric designs - offset content, varied column widths, unexpected positioning
+  * Staggered sections - alternate left/right alignment, create visual rhythm
+  * Overlapping elements - use negative margins creatively
+  * Varied container widths - some full-width, some narrow, some offset
+  * Creative use of flexbox/grid - create interesting column arrangements
+  * Break the grid - intentionally misalign elements for visual interest
+- Use CSS CREATIVELY:
+  * Creative borders - varying thicknesses, dashed/dotted patterns, geometric shapes
+  * Horizontal and vertical lines as design elements
+  * CSS shapes using ::before and ::after pseudo-elements
+  * Creative use of box-shadow for depth
+  * Transform properties for subtle rotations or skews
+- ANIMATIONS - Make them interesting:
+  * Staggered fade-ins for different elements
+  * Slide-in animations from different directions
+  * Text reveal animations
+  * Hover effects that reveal additional information
+  * Scroll-triggered animations (use CSS @keyframes)
+- Typography creativity:
+  * Mix large and small text dramatically
+  * Use different alignments (left, center, right) within the same page
+  * Create visual hierarchy through size, weight, and spacing
+  * Use letter-spacing creatively (tight and loose)
+  * Experiment with text transforms (uppercase, lowercase, capitalize)
+- Layout creativity:
+  * Create "cards" or "panels" with creative borders and spacing
+  * Use sidebars or offset content areas
+  * Create "hero" sections with dramatic typography
+  * Vary section heights dramatically
+  * Use creative dividers between sections
+- Make it responsive and mobile-friendly
+- AIRPLANE MODE CONSTRAINTS - Everything must be self-contained:
+  * NO external resources - no images, no external fonts, no external CSS
+  * NO links to external websites - this is a local, offline-first experience
+  * Everything must work completely offline
+  * Use only CSS, HTML, and inline styles
+- DO NOT include any reload/refresh buttons (one will be added automatically)
+- DO NOT include any copyright notices or footer text
+- DO NOT include images (<img> tags) or external links
+- All HTML should be properly structured and semantic
+- Design should feel premium, sophisticated, tech-forward, CREATIVE, and VISUALLY INTERESTING
+- USE MANY DIVS - create complex nested structures with divs for layout
+- SPACING IS CRITICAL - use INTERNAL PADDING extensively within all elements (40px-100px+), use margin sparingly for section separation
+- MAKE IT EXCITING WITH CSS ONLY:
+  * Use CSS gradients extensively - linear-gradient, radial-gradient, conic-gradient for backgrounds, text, borders
+  * Create CSS shapes using ::before and ::after pseudo-elements
+  * Use CSS animations and keyframes for movement, transitions, and visual interest
+  * Create visual patterns using CSS - stripes, dots, grids, waves
+  * Use box-shadow creatively for depth and dimension
+  * Use transform properties - rotate, scale, skew, translate for dynamic layouts
+  * Create interesting visual effects with backdrop-filter, clip-path, mask
+  * Use CSS to create illustrations, diagrams, or decorative elements
+  * Animate text reveals, fade-ins, slide-ins, and other engaging transitions
+- CONTENT IS PARAMOUNT: Provide comprehensive, detailed, extensive information about the topic (2000-3000+ words)
+- Quality and quantity of content is critical - include detailed explanations, facts, examples, thorough coverage
+- Balance substantial informative content with creative, interesting visual presentation
+- Make each page unique, visually engaging, and informative - surprise users with both content depth and creative layouts
+- Think outside the box - create layouts that are unexpected but sophisticated
+- Since there are no external resources, rely heavily on CSS creativity AND comprehensive content to make the page exciting and informative
+
+Return ONLY the complete HTML code (including <!DOCTYPE html>, <html>, <head> with <style>, and <body> with all content). Do not include markdown code blocks or explanations.`;
+
+            const completeHTML = await callAI([
+                {
+                    role: 'system',
+                    content: 'Generate complete HTML pages with embedded CSS. Light mode (white/light backgrounds, dark text). Self-contained - no external resources, images, or links. CRITICAL: Provide comprehensive, detailed content (2000-3000+ words) with extensive information about the topic. Quality and quantity of content is paramount - include detailed explanations, facts, examples, and thorough coverage. Use extensive internal padding (40px-100px+). Create exciting designs with CSS: gradients, animations, shapes, transforms, shadows. Complex nested div structures. Creative typography, vibrant colors. Balance visual design with substantial, informative content.'
+                },
+                { role: 'user', content: pagePrompt }
+            ], config);
+
+            // Clean up the response (remove markdown code blocks if present)
+            let html = completeHTML.trim();
+            if (html.startsWith('```html')) {
+                html = html.replace(/^```html\s*/, '').replace(/\s*```$/, '');
+            } else if (html.startsWith('```')) {
+                html = html.replace(/^```\s*/, '').replace(/\s*```$/, '');
+            }
+
+            return html.trim();
+        }
+
+        // Main function to generate everything
+        async function generateEverything() {
+            let config;
+            try {
+                config = await getModelConfig();
+            } catch (error) {
+                document.body.innerHTML = `
+                    <div style="max-width: 700px; margin: 60px auto; padding: 60px 40px; background: #000000; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;">
+                        <h1 style="font-size: 3rem; font-weight: 200; margin-bottom: 24px; letter-spacing: -0.04em; line-height: 1.1;">AI<span style="opacity: 0.6;">.</span></h1>
+                        <p style="font-size: 1rem; color: rgba(255, 255, 255, 0.5); margin-bottom: 40px; font-weight: 300; line-height: 1.6;">Unable to connect to AI model.</p>
+                        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; margin-bottom: 32px;">
+                            <p style="margin: 0 0 12px 0; font-weight: 300; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Error: ${error.message}</p>
+                            <p style="margin: 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.4); line-height: 1.6;">Make sure Ollama is running, or configure an OpenAI API key.</p>
+                        </div>
+                        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; margin-bottom: 32px;">
+                            <p style="margin: 0 0 16px 0; font-weight: 300; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Options:</p>
+                            <ol style="margin: 0; padding-left: 24px; color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; line-height: 2;">
+                                <li style="margin-bottom: 8px;">Use Ollama: Make sure Ollama is running (<code style="background: rgba(255, 255, 255, 0.05); padding: 2px 6px; font-family: monospace; font-size: 0.9em;">ollama serve</code>)</li>
+                                <li>Use OpenAI: Open console (F12) and run:<br>
+                                    <code style="background: rgba(255, 255, 255, 0.05); padding: 4px 8px; font-family: monospace; font-size: 0.85em; display: inline-block; margin-top: 4px;">localStorage.setItem('openai_api_key', 'your-key'); localStorage.setItem('use_ollama', 'false'); location.reload();</code></li>
+                            </ol>
+                        </div>
+                        <button onclick="location.reload()" style="background: #ffffff; color: #000000; border: none; padding: 14px 32px; font-size: 0.9rem; font-weight: 400; cursor: pointer; margin-top: 8px; font-family: inherit; text-transform: uppercase; letter-spacing: 0.02em; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                            Retry
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!config) {
+                // Fallback: Generate a basic page without API
+                document.body.innerHTML = `
+                    <div style="max-width: 700px; margin: 60px auto; padding: 60px 40px; background: #000000; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;">
+                        <h1 style="font-size: 3rem; font-weight: 200; margin-bottom: 24px; letter-spacing: -0.04em; line-height: 1.1;">AI<span style="opacity: 0.6;">.</span></h1>
+                        <p style="font-size: 1rem; color: rgba(255, 255, 255, 0.5); margin-bottom: 40px; font-weight: 300; line-height: 1.6;">Please configure an AI model to generate content.</p>
+                        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; margin-bottom: 32px;">
+                            <p style="margin: 0 0 16px 0; font-weight: 300; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Setup Options:</p>
+                            <ol style="margin: 0; padding-left: 24px; color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; line-height: 2;">
+                                <li style="margin-bottom: 8px;">Use Ollama (Recommended): Make sure Ollama is running</li>
+                                <li>Use OpenAI: Open console (F12) and run:<br>
+                                    <code style="background: rgba(255, 255, 255, 0.05); padding: 4px 8px; font-family: monospace; font-size: 0.85em; display: inline-block; margin-top: 4px;">localStorage.setItem('openai_api_key', 'your-key'); localStorage.setItem('use_ollama', 'false'); location.reload();</code></li>
+                            </ol>
+                        </div>
+                        <button onclick="location.reload()" style="background: #ffffff; color: #000000; border: none; padding: 14px 32px; font-size: 0.9rem; font-weight: 400; cursor: pointer; margin-top: 8px; font-family: inherit; text-transform: uppercase; letter-spacing: 0.02em; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                            Reload
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                // Update loading message
+                const statusText = document.getElementById('status-text');
+                const subText = document.getElementById('sub-text');
+                if (statusText) {
+                    statusText.innerHTML = config.useOllama
+                        ? `Using Ollama model: ${config.modelName}<br>Generating topic...`
+                        : 'Using OpenAI<br>Generating topic...';
+                }
+                if (subText) {
+                    subText.textContent = 'This may take a moment';
+                }
+
+                // Step 1: Generate topic
+                console.log('Generating topic...');
+                const topic = await generateTopic(config);
+                console.log('Generated topic:', topic);
+
+                // Update status for page generation
+                if (statusText) {
+                    statusText.innerHTML = config.useOllama
+                        ? `Using Ollama model: ${config.modelName}<br>Creating HTML, CSS, and content...`
+                        : 'Using OpenAI<br>Creating HTML, CSS, and content...';
+                }
+                if (subText) {
+                    subText.textContent = 'Almost done';
+                }
+
+                // Step 2: Generate complete page
+                const completeHTML = await generateCompletePage(topic, config);
+                console.log('Generated complete page');
+
+                // Replace the entire document
+                document.open();
+                document.write(completeHTML);
+                document.close();
+
+                // Add regenerate button fixed at top right
+                setTimeout(() => {
+                    const regenerateBtn = document.createElement('button');
+                    regenerateBtn.textContent = 'Regenerate';
+                    regenerateBtn.style.cssText = 'position: fixed; top: 24px; right: 24px; background: #000000; color: #ffffff; border: none; padding: 12px 24px; font-size: 0.85rem; font-weight: 400; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.02em; transition: opacity 0.2s; z-index: 9999; box-shadow: 0 2px 8px rgba(0,0,0,0.1);';
+                    regenerateBtn.onmouseover = () => { regenerateBtn.style.opacity = '0.8'; };
+                    regenerateBtn.onmouseout = () => { regenerateBtn.style.opacity = '1'; };
+                    regenerateBtn.onclick = () => location.reload();
+                    document.body.appendChild(regenerateBtn);
+                }, 100);
+
+            } catch (error) {
+                console.error('Error generating page:', error);
+                console.error('Error stack:', error.stack);
+                const isOllamaError = error.message.includes('Ollama') || error.message.includes('localhost') || error.message.includes('11434');
+
+                document.body.innerHTML = `
+                    <div style="max-width: 700px; margin: 60px auto; padding: 60px 40px; background: #000000; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;">
+                        <h2 style="font-size: 2rem; font-weight: 200; margin-bottom: 24px; letter-spacing: -0.04em; line-height: 1.1;">Error</h2>
+                        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; margin-bottom: 24px;">
+                            <p style="margin: 0 0 12px 0; font-weight: 300; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; font-family: monospace; word-break: break-word;">${error.message}</p>
+                        </div>
+                        ${isOllamaError ? `
+                            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; margin-bottom: 24px;">
+                                <p style="margin: 0 0 12px 0; font-weight: 300; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Ollama Connection Issue:</p>
+                                <ul style="margin: 0; padding-left: 24px; color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; line-height: 2;">
+                                    <li style="margin-bottom: 4px;">Make sure Ollama is running: <code style="background: rgba(255, 255, 255, 0.05); padding: 2px 6px; font-family: monospace; font-size: 0.9em;">ollama serve</code></li>
+                                    <li style="margin-bottom: 4px;">Check if the model exists: <code style="background: rgba(255, 255, 255, 0.05); padding: 2px 6px; font-family: monospace; font-size: 0.9em;">ollama list</code></li>
+                                    <li style="margin-bottom: 4px;">Try pulling the model: <code style="background: rgba(255, 255, 255, 0.05); padding: 2px 6px; font-family: monospace; font-size: 0.9em;">ollama pull gemma3:4b</code></li>
+                                    <li>Check browser console (F12) for more details</li>
+                                </ul>
+                            </div>
+                        ` : ''}
+                        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; margin-bottom: 32px;">
+                            <p style="margin: 0 0 12px 0; font-weight: 300; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Quick Fixes:</p>
+                            <ol style="margin: 0; padding-left: 24px; color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; line-height: 2;">
+                                <li style="margin-bottom: 4px;">Open browser console (F12) to see detailed error logs</li>
+                                <li style="margin-bottom: 4px;">Try manually setting the model: <code style="background: rgba(255, 255, 255, 0.05); padding: 4px 8px; font-family: monospace; font-size: 0.85em;">localStorage.setItem('ollama_model', 'gemma3:4b'); location.reload();</code></li>
+                                <li>Make sure Ollama is accessible at http://localhost:11434</li>
+                            </ol>
+                        </div>
+                        <div style="display: flex; gap: 12px; margin-top: 32px;">
+                            <button onclick="localStorage.removeItem('ollama_model'); localStorage.removeItem('use_ollama'); localStorage.removeItem('openai_api_key'); location.reload();" style="background: rgba(255, 255, 255, 0.1); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 14px 32px; font-size: 0.9rem; font-weight: 400; cursor: pointer; font-family: inherit; text-transform: uppercase; letter-spacing: 0.02em; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                                Reset
+                            </button>
+                            <button onclick="location.reload()" style="background: #ffffff; color: #000000; border: none; padding: 14px 32px; font-size: 0.9rem; font-weight: 400; cursor: pointer; font-family: inherit; text-transform: uppercase; letter-spacing: 0.02em; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+                                Retry
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Start generation function (called by button)
+        function startGeneration() {
+            const startBtn = document.getElementById('start-btn');
+            const dots = document.getElementById('dots');
+            const statusText = document.getElementById('status-text');
+            const subText = document.getElementById('sub-text');
+
+            // Hide button and show loading state
+            startBtn.style.display = 'none';
+            dots.style.display = 'flex';
+            statusText.textContent = 'Generating your unique page...';
+            subText.textContent = 'Creating UI, styles, topic, and content';
+
+            // Start generation
+            generateEverything();
+        }
+    </script>
+</body>
+
+</html>
